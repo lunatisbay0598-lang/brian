@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>小琉球民宿 DM</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background: #f0f8ff;
+    }
+
+    /* ── 整張 DM 容器：A5 比例 ── */
+    .dm {
+      width: 600px;
+      min-height: 848px;
+      margin: 30px auto;
+      background: #fff;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+      position: relative;
+    }
+
+    /* ── Hero 區塊 ── */
+    .hero {
+      background: linear-gradient(160deg, #0077b6 0%, #00b4d8 50%, #48cae4 100%);
+      padding: 40px 36px 32px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      bottom: -30px; left: -20px;
+      width: 160px; height: 160px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.08);
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      top: -40px; right: -30px;
+      width: 220px; height: 220px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.06);
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(255,255,255,0.25);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      padding: 4px 14px;
+      border-radius: 20px;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      font-size: 42px;
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.1;
+      letter-spacing: -1px;
+    }
+    .hero h1 span {
+      display: block;
+      font-size: 22px;
+      font-weight: 400;
+      letter-spacing: 3px;
+      opacity: 0.85;
+      margin-bottom: 4px;
+    }
+    .hero-sub {
+      color: rgba(255,255,255,0.9);
+      font-size: 14px;
+      margin-top: 12px;
+      line-height: 1.6;
+    }
+    .hero-emojis {
+      position: absolute;
+      right: 36px; top: 36px;
+      font-size: 52px;
+      line-height: 1;
+      opacity: 0.9;
+    }
+
+    /* ── 波浪分隔 ── */
+    .wave {
+      display: block;
+      width: 100%;
+      height: 48px;
+      background: linear-gradient(160deg, #0077b6 0%, #48cae4 100%);
+      clip-path: ellipse(55% 100% at 50% 0%);
+    }
+
+    /* ── 內容區 ── */
+    .content {
+      padding: 4px 36px 32px;
+    }
+
+    .section-title {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      color: #0077b6;
+      text-transform: uppercase;
+      margin: 28px 0 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .section-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: #e0f2fe;
+    }
+
+    /* ── 房型卡片 ── */
+    .rooms {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 10px;
+    }
+    .room-card {
+      background: linear-gradient(145deg, #f0f9ff, #e0f2fe);
+      border-radius: 16px;
+      padding: 16px 14px;
+      border: 1px solid #bae6fd;
+      position: relative;
+      overflow: hidden;
+    }
+    .room-card.featured {
+      background: linear-gradient(145deg, #0077b6, #00b4d8);
+      border-color: transparent;
+      color: #fff;
+    }
+    .room-card.featured .room-price { color: #fff; }
+    .room-card.featured .room-desc { color: rgba(255,255,255,0.85); }
+    .room-badge {
+      position: absolute;
+      top: 10px; right: 10px;
+      background: #fbbf24;
+      color: #78350f;
+      font-size: 9px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 10px;
+    }
+    .room-icon { font-size: 26px; margin-bottom: 6px; }
+    .room-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: #0c4a6e;
+      margin-bottom: 4px;
+    }
+    .room-card.featured .room-name { color: #fff; }
+    .room-price {
+      font-size: 20px;
+      font-weight: 900;
+      color: #0077b6;
+    }
+    .room-price span {
+      font-size: 11px;
+      font-weight: 400;
+      opacity: 0.7;
+    }
+    .room-desc {
+      font-size: 10px;
+      color: #64748b;
+      margin-top: 6px;
+      line-height: 1.5;
+    }
+
+    /* ── 景點列表 ── */
+    .attractions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .attraction-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 10px 14px;
+      border-left: 3px solid #0077b6;
+    }
+    .attraction-item.gem {
+      border-left-color: #f59e0b;
+      background: #fffbeb;
+    }
+    .attraction-emoji { font-size: 22px; }
+    .attraction-info { flex: 1; }
+    .attraction-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: #1e293b;
+    }
+    .attraction-tip {
+      font-size: 11px;
+      color: #64748b;
+      margin-top: 2px;
+      line-height: 1.4;
+    }
+    .gem-badge {
+      background: #f59e0b;
+      color: #fff;
+      font-size: 9px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 10px;
+      white-space: nowrap;
+    }
+
+    /* ── 咖啡區塊 ── */
+    .coffee-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .coffee-card {
+      background: #fdf8f0;
+      border-radius: 14px;
+      padding: 14px 12px;
+      border: 1px solid #fde68a;
+      text-align: center;
+    }
+    .coffee-icon { font-size: 28px; margin-bottom: 6px; }
+    .coffee-name { font-size: 11px; font-weight: 700; color: #78350f; margin-bottom: 3px; }
+    .coffee-flavor { font-size: 10px; color: #92400e; line-height: 1.4; }
+    .coffee-price {
+      margin-top: 8px;
+      font-size: 16px;
+      font-weight: 900;
+      color: #d97706;
+    }
+    .coffee-note {
+      margin-top: 10px;
+      background: linear-gradient(90deg, #fbbf24, #f59e0b);
+      color: #fff;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 12px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    /* ── 底部 CTA ── */
+    .cta {
+      background: linear-gradient(135deg, #023e8a, #0077b6);
+      margin: 20px 0 0;
+      padding: 24px 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .cta-text h3 {
+      color: #fff;
+      font-size: 18px;
+      font-weight: 900;
+    }
+    .cta-text p {
+      color: rgba(255,255,255,0.8);
+      font-size: 12px;
+      margin-top: 4px;
+    }
+    .cta-contact {
+      text-align: right;
+    }
+    .cta-contact a {
+      display: block;
+      color: #fff;
+      font-size: 12px;
+      text-decoration: none;
+      margin-bottom: 4px;
+    }
+    .cta-btn {
+      display: inline-block;
+      background: #fbbf24;
+      color: #78350f;
+      font-size: 13px;
+      font-weight: 900;
+      padding: 10px 22px;
+      border-radius: 50px;
+      text-decoration: none;
+      margin-top: 10px;
+      letter-spacing: 1px;
+    }
+  </style>
+</head>
+<body>
+<div class="dm">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-emojis">🌊</div>
+    <div class="hero-tag">小琉球 × 島嶼民宿</div>
+    <h1>
+      <span>歡迎來到</span>
+      陽光小琉球<br/>民宿
+    </h1>
+    <p class="hero-sub">
+      🐢 &nbsp;與海龜相遇・看夕陽發呆・喝一杯手沖咖啡<br/>
+      讓小樂帶你找回最純粹的島嶼時光 ✨
+    </p>
+  </div>
+  <div class="wave"></div>
+
+  <!-- 房型 -->
+  <div class="content">
+    <div class="section-title">🏠 房型介紹</div>
+    <div class="rooms">
+      <div class="room-card featured">
+        <div class="room-badge">人氣首選</div>
+        <div class="room-icon">🌅</div>
+        <div class="room-name">海景雙人房</div>
+        <div class="room-price">$2,800 <span>/ 晚起</span></div>
+        <div class="room-desc">早起就能看到海上日出，浪漫指數爆表！</div>
+      </div>
+      <div class="room-card">
+        <div class="room-icon">🏠</div>
+        <div class="room-name">家庭四人房</div>
+        <div class="room-price">$4,800 <span>/ 晚起</span></div>
+        <div class="room-desc">全家一起島上冒險，就是你們的秘密基地！</div>
+      </div>
+      <div class="room-card">
+        <div class="room-icon">🎒</div>
+        <div class="room-name">背包客單人房</div>
+        <div class="room-price">$1,200 <span>/ 晚起</span></div>
+        <div class="room-desc">一個人來充電也超棒，床舒服到不想起來！</div>
+      </div>
+    </div>
+    <p style="font-size:10px;color:#94a3b8;margin-top:6px;text-align:right;">※ 以上為平日價格，假日另計</p>
+
+    <!-- 景點 -->
+    <div class="section-title">📍 必玩景點</div>
+    <div class="attractions">
+      <div class="attraction-item">
+        <div class="attraction-emoji">🐢</div>
+        <div class="attraction-info">
+          <div class="attraction-name">龍蝦洞 浮潛</div>
+          <div class="attraction-tip">海龜出沒率超高！記得找有執照的教練帶唷</div>
+        </div>
+      </div>
+      <div class="attraction-item gem">
+        <div class="attraction-emoji">☕</div>
+        <div class="attraction-info">
+          <div class="attraction-name">後山夕陽觀景台</div>
+          <div class="attraction-tip">超安靜的祕境，帶杯咖啡去看夕陽超 Chill～</div>
+        </div>
+        <div class="gem-badge">🤫 祕境</div>
+      </div>
+      <div class="attraction-item">
+        <div class="attraction-emoji">🌊</div>
+        <div class="attraction-info">
+          <div class="attraction-name">杉福生態廊道</div>
+          <div class="attraction-tip">退潮時去，可以看到超多海星跟寄居蟹！</div>
+        </div>
+      </div>
+      <div class="attraction-item">
+        <div class="attraction-emoji">📸</div>
+        <div class="attraction-info">
+          <div class="attraction-name">美人洞</div>
+          <div class="attraction-tip">站高一點拍，背景是海的畫面超美！</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 咖啡 -->
+    <div class="section-title">☕ 濾掛咖啡</div>
+    <div class="coffee-row">
+      <div class="coffee-card">
+        <div class="coffee-icon">🫐</div>
+        <div class="coffee-name">衣索比亞 耶加雪菲</div>
+        <div class="coffee-flavor">藍莓・柑橘・茉莉花香<br/>淺焙</div>
+        <div class="coffee-price">$120</div>
+      </div>
+      <div class="coffee-card">
+        <div class="coffee-icon">🍮</div>
+        <div class="coffee-name">哥倫比亞 慧蘭</div>
+        <div class="coffee-flavor">焦糖・堅果・奶油<br/>中焙</div>
+        <div class="coffee-price">$110</div>
+      </div>
+      <div class="coffee-card">
+        <div class="coffee-icon">🍫</div>
+        <div class="coffee-name">曼特寧 黃金</div>
+        <div class="coffee-flavor">黑巧克力・大地・低酸<br/>深焙</div>
+        <div class="coffee-price">$110</div>
+      </div>
+    </div>
+    <div class="coffee-note">🎁 咖啡包帶回家！每包 $50，買五送一</div>
+  </div>
+
+  <!-- CTA 底部 -->
+  <div class="cta">
+    <div class="cta-text">
+      <h3>哈囉，我是小樂！👋</h3>
+      <p>有任何問題都可以找我，<br/>我來幫你安排最棒的島嶼時光！</p>
+      <a class="cta-btn" href="#">立即預訂 →</a>
+    </div>
+    <div class="cta-contact">
+      <a href="#">📍 小琉球島嶼民宿</a>
+      <a href="#">💬 LINE / Instagram</a>
+      <a href="#">📧 lunatisbay.0598@gmail.com</a>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

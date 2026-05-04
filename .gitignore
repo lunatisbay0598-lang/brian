@@ -1,0 +1,11 @@
+.env
+output/
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+node_modules/
+*.log
+.owlting_cookies.json
+.claude/
+.mcp.json

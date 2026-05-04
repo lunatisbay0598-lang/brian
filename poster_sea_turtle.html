@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>海龜・小琉球海報</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;700;900&family=Noto+Serif+TC:wght@400;700&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #020d1a;
+      display: flex; justify-content: center; align-items: flex-start;
+      padding: 40px 20px; min-height: 100vh;
+    }
+
+    .poster {
+      width: 405px;
+      height: 720px;
+      position: relative;
+      overflow: hidden;
+      border-radius: 20px;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.7);
+      font-family: 'Noto Sans TC', sans-serif;
+    }
+
+    /* ── 海洋背景 ── */
+    .ocean-bg {
+      position: absolute; inset: 0;
+      background: linear-gradient(
+        180deg,
+        #020d1a 0%,
+        #041e3a 12%,
+        #063358 24%,
+        #0a4d7c 38%,
+        #0e6494 52%,
+        #147ca8 64%,
+        #1a95be 76%,
+        #22b0d0 88%,
+        #2ec8e0 100%
+      );
+    }
+
+    /* ── 水面光效 ── */
+    .surface-glow {
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 180px;
+      background: linear-gradient(180deg,
+        rgba(100,220,255,0.35) 0%,
+        rgba(60,190,240,0.15) 50%,
+        transparent 100%
+      );
+    }
+
+    /* ── 光線柱 ── */
+    .light-ray {
+      position: absolute;
+      top: 0;
+      width: var(--w, 60px);
+      height: 70%;
+      background: linear-gradient(180deg,
+        rgba(180,240,255,var(--op,0.12)) 0%,
+        transparent 100%
+      );
+      transform-origin: top center;
+      transform: rotate(var(--rot, 0deg));
+      left: var(--x, 50%);
+      animation: ray-pulse var(--dur, 4s) var(--delay, 0s) ease-in-out infinite alternate;
+      border-radius: 0 0 50% 50%;
+    }
+    @keyframes ray-pulse {
+      from { opacity: 0.5; }
+      to   { opacity: 1; }
+    }
+
+    /* ── 氣泡 ── */
+    .bubble {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%,
+        rgba(255,255,255,0.6),
+        rgba(140,230,255,0.2)
+      );
+      border: 1px solid rgba(180,240,255,0.5);
+      animation: bubble-rise var(--dur, 6s) var(--delay, 0s) ease-in infinite;
+      opacity: 0;
+    }
+    @keyframes bubble-rise {
+      0%   { opacity: 0;   transform: translateY(0) translateX(0) scale(0.6); }
+      10%  { opacity: 0.8; }
+      80%  { opacity: 0.5; transform: translateY(-200px) translateX(var(--drift, 15px)) scale(1); }
+      100% { opacity: 0;   transform: translateY(-260px) translateX(var(--drift, 15px)) scale(1.1); }
+    }
+
+    /* ── 珊瑚 ── */
+    .coral-group {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+    }
+
+    /* ── 浮游植物 ── */
+    .plankton {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(100,255,200,0.4);
+      filter: blur(1px);
+      animation: plankton-float var(--dur, 5s) var(--delay, 0s) ease-in-out infinite alternate;
+    }
+    @keyframes plankton-float {
+      from { transform: translate(0, 0); opacity: 0.3; }
+      to   { transform: translate(var(--dx, 8px), var(--dy, -10px)); opacity: 0.7; }
+    }
+
+    /* ── 水草搖曳 ── */
+    .seaweed {
+      position: absolute;
+      bottom: 0;
+      transform-origin: bottom center;
+      animation: sway var(--dur, 3s) var(--delay, 0s) ease-in-out infinite alternate;
+    }
+    @keyframes sway {
+      from { transform: rotate(var(--from, -5deg)); }
+      to   { transform: rotate(var(--to, 5deg)); }
+    }
+
+    /* ── 海龜主角 ── */
+    .turtle-main {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      animation: turtle-swim 6s ease-in-out infinite;
+    }
+    @keyframes turtle-swim {
+      0%,100% { transform: translate(-50%, -50%) rotate(-3deg) translateY(0); }
+      25%     { transform: translate(-50%, -50%) rotate(2deg) translateY(-12px); }
+      50%     { transform: translate(-50%, -50%) rotate(-1deg) translateY(-6px); }
+      75%     { transform: translate(-50%, -50%) rotate(3deg) translateY(-16px); }
+    }
+
+    /* ── 小魚群 ── */
+    .fish-school {
+      position: absolute;
+      animation: fish-swim var(--dur, 12s) var(--delay, 0s) linear infinite;
+    }
+    @keyframes fish-swim {
+      0%   { transform: translateX(-120px); opacity: 0; }
+      8%   { opacity: 1; }
+      85%  { opacity: 0.8; }
+      100% { transform: translateX(500px); opacity: 0; }
+    }
+
+    /* ── 標題彈入 ── */
+    .main-title {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 54px; font-weight: 700;
+      color: #fff; line-height: 1.1;
+      text-shadow:
+        0 2px 20px rgba(0,200,255,0.7),
+        0 0 60px rgba(0,150,220,0.4);
+      letter-spacing: 6px;
+      animation: title-in 1s cubic-bezier(0.23,1,0.32,1) both;
+    }
+    @keyframes title-in {
+      from { opacity: 0; transform: translateY(-20px) scale(0.9); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .main-title .en {
+      display: block;
+      font-family: 'Noto Sans TC', sans-serif;
+      font-size: 12px; font-weight: 300;
+      letter-spacing: 8px;
+      color: rgba(160,240,255,0.85);
+      margin-top: 8px;
+    }
+
+    /* ── Label ── */
+    .label {
+      display: inline-block;
+      border: 1.5px solid rgba(100,220,255,0.7);
+      color: rgba(160,240,255,0.95);
+      font-size: 11px; font-weight: 700;
+      letter-spacing: 4px;
+      padding: 5px 18px; border-radius: 30px;
+      margin-bottom: 14px;
+      backdrop-filter: blur(4px);
+      background: rgba(0,30,60,0.3);
+      animation: label-in 0.8s 0.2s both;
+    }
+    @keyframes label-in {
+      from { opacity: 0; transform: scale(0.8); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+
+    /* ── Tagline ── */
+    .tagline {
+      margin-top: 16px;
+      color: rgba(220,245,255,0.9);
+      font-size: 13px; line-height: 2;
+      text-shadow: 0 1px 8px rgba(0,0,0,0.6);
+      letter-spacing: 1.5px;
+      animation: fade-in 1s 0.6s both;
+    }
+    .tagline strong { color: #7ee8fa; font-weight: 900; }
+
+    @keyframes fade-in {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── 中間卡片 ── */
+    .mid-card {
+      position: absolute;
+      bottom: 140px; left: 50%;
+      transform: translateX(-50%);
+      width: 310px;
+      background: rgba(2,15,35,0.55);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(100,220,255,0.3);
+      border-radius: 22px;
+      padding: 18px 24px;
+      text-align: center;
+      animation: card-pop 0.8s 0.8s cubic-bezier(0.23,1,0.32,1) both;
+    }
+    @keyframes card-pop {
+      from { opacity: 0; transform: translateX(-50%) scale(0.85); }
+      to   { opacity: 1; transform: translateX(-50%) scale(1); }
+    }
+    .mid-card .quote {
+      font-size: 14px; font-weight: 700;
+      color: #7ee8fa; letter-spacing: 2px; line-height: 1.9;
+    }
+    .mid-card .sub-quote {
+      font-size: 11px; color: rgba(180,230,255,0.65);
+      margin-top: 6px; letter-spacing: 1px;
+    }
+
+    /* ── 漂浮 Emoji 貼紙 ── */
+    .sticker {
+      position: absolute;
+      font-size: var(--size, 22px);
+      animation: bob var(--dur, 3s) var(--delay, 0s) ease-in-out infinite;
+      filter: drop-shadow(0 2px 6px rgba(0,0,0,0.4));
+    }
+    @keyframes bob {
+      0%,100% { transform: translateY(0) rotate(var(--rot, 0deg)); }
+      50%     { transform: translateY(-8px) rotate(calc(var(--rot, 0deg) + 5deg)); }
+    }
+
+    /* ── 內容佈局 ── */
+    .content {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column;
+      justify-content: space-between;
+      padding: 44px 36px 36px;
+    }
+    .top-section { text-align: center; }
+    .bottom-section { text-align: center; animation: fade-in 1s 1s both; }
+    .divider {
+      width: 60px; height: 1.5px;
+      background: linear-gradient(90deg, transparent, #40c8e0, transparent);
+      margin: 0 auto 16px;
+    }
+    .info-row {
+      display: flex; justify-content: center; gap: 8px; margin-bottom: 14px;
+    }
+    .info-chip {
+      background: rgba(0,150,200,0.2);
+      border: 1px solid rgba(100,210,255,0.45);
+      border-radius: 20px;
+      padding: 5px 11px;
+      font-size: 11px; color: #7ee8fa; font-weight: 700; letter-spacing: 1px;
+      animation: chip-bounce var(--bd, 1.2s) var(--bdelay, 0s) ease-in-out infinite alternate;
+    }
+    @keyframes chip-bounce {
+      from { transform: translateY(0); }
+      to   { transform: translateY(-4px); }
+    }
+    .hostel-name {
+      font-size: 15px; font-weight: 900;
+      color: #fff; letter-spacing: 3px;
+      text-shadow: 0 0 20px rgba(0,200,255,0.6);
+    }
+    .hostel-sub {
+      font-size: 11px; color: rgba(160,230,255,0.7);
+      letter-spacing: 2px; margin-top: 4px;
+    }
+
+    /* ── 水面漣漪 ── */
+    .ripple {
+      position: absolute;
+      border-radius: 50%;
+      border: 1.5px solid rgba(150,230,255,0.4);
+      animation: ripple-expand var(--dur, 3s) var(--delay, 0s) ease-out infinite;
+      opacity: 0;
+    }
+    @keyframes ripple-expand {
+      0%   { transform: scale(0.3); opacity: 0.8; }
+      100% { transform: scale(2.5); opacity: 0; }
+    }
+
+    /* ── 深海粒子 ── */
+    .particle {
+      position: absolute;
+      width: 2px; height: 2px;
+      border-radius: 50%;
+      background: rgba(120,220,255,0.6);
+      animation: particle-drift var(--dur, 8s) var(--delay, 0s) linear infinite;
+    }
+    @keyframes particle-drift {
+      0%   { transform: translateY(0) translateX(0); opacity: 0; }
+      10%  { opacity: 0.7; }
+      90%  { opacity: 0.5; }
+      100% { transform: translateY(-400px) translateX(var(--dx, 30px)); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+<div class="poster">
+
+  <!-- 海洋背景 -->
+  <div class="ocean-bg"></div>
+  <div class="surface-glow"></div>
+
+  <!-- 光線柱 -->
+  <div class="light-ray" style="--x:5%;  --w:55px; --rot:-12deg; --op:0.10; --dur:5s;  --delay:0s;"></div>
+  <div class="light-ray" style="--x:18%; --w:80px; --rot:-6deg;  --op:0.14; --dur:6s;  --delay:0.8s;"></div>
+  <div class="light-ray" style="--x:35%; --w:65px; --rot:0deg;   --op:0.18; --dur:4.5s;--delay:1.5s;"></div>
+  <div class="light-ray" style="--x:52%; --w:90px; --rot:5deg;   --op:0.16; --dur:7s;  --delay:0.3s;"></div>
+  <div class="light-ray" style="--x:70%; --w:60px; --rot:10deg;  --op:0.12; --dur:5.5s;--delay:2s;"></div>
+  <div class="light-ray" style="--x:83%; --w:50px; --rot:14deg;  --op:0.09; --dur:6.5s;--delay:1.1s;"></div>
+
+  <!-- 深海粒子 -->
+  <div class="particle" style="bottom:10%; left:12%; --dur:9s;  --delay:0s;  --dx:20px;"></div>
+  <div class="particle" style="bottom:8%;  left:28%; --dur:7s;  --delay:1.5s;--dx:-15px;"></div>
+  <div class="particle" style="bottom:15%; left:45%; --dur:11s; --delay:0.5s;--dx:25px;"></div>
+  <div class="particle" style="bottom:5%;  left:60%; --dur:8s;  --delay:2s;  --dx:-20px;"></div>
+  <div class="particle" style="bottom:12%; left:75%; --dur:10s; --delay:1s;  --dx:18px;"></div>
+  <div class="particle" style="bottom:7%;  left:88%; --dur:6.5s;--delay:3s;  --dx:-12px;"></div>
+  <div class="particle" style="bottom:20%; left:22%; --dur:12s; --delay:2.5s;--dx:30px;"></div>
+  <div class="particle" style="bottom:18%; left:68%; --dur:9.5s;--delay:0.8s;--dx:-22px;"></div>
+
+  <!-- 浮游微粒 -->
+  <div class="plankton" style="width:4px;height:4px;top:35%;left:15%;--dur:4s;--delay:0s;  --dx:6px;--dy:-8px;"></div>
+  <div class="plankton" style="width:3px;height:3px;top:45%;left:32%;--dur:5s;--delay:1s;  --dx:-5px;--dy:7px;"></div>
+  <div class="plankton" style="width:5px;height:5px;top:30%;left:72%;--dur:3.5s;--delay:0.5s;--dx:8px;--dy:-6px;"></div>
+  <div class="plankton" style="width:3px;height:3px;top:55%;left:85%;--dur:6s;--delay:2s;  --dx:-7px;--dy:9px;"></div>
+  <div class="plankton" style="width:4px;height:4px;top:42%;left:55%;--dur:4.5s;--delay:1.5s;--dx:5px;--dy:-10px;"></div>
+
+  <!-- 氣泡 -->
+  <div class="bubble" style="width:10px;height:10px;bottom:18%;left:14%;--dur:5s; --delay:0s;  --drift:8px;"></div>
+  <div class="bubble" style="width:6px; height:6px; bottom:22%;left:25%;--dur:7s; --delay:1.2s;--drift:-10px;"></div>
+  <div class="bubble" style="width:14px;height:14px;bottom:15%;left:60%;--dur:6s; --delay:0.5s;--drift:12px;"></div>
+  <div class="bubble" style="width:8px; height:8px; bottom:20%;left:72%;--dur:8s; --delay:2s;  --drift:-8px;"></div>
+  <div class="bubble" style="width:5px; height:5px; bottom:25%;left:42%;--dur:5.5s;--delay:3s; --drift:6px;"></div>
+  <div class="bubble" style="width:12px;height:12px;bottom:10%;left:85%;--dur:9s; --delay:1s;  --drift:-14px;"></div>
+  <div class="bubble" style="width:7px; height:7px; bottom:30%;left:8%; --dur:6.5s;--delay:2.5s;--drift:9px;"></div>
+
+  <!-- 水面漣漪 -->
+  <div class="ripple" style="width:60px;height:25px;top:3%;left:30%;--dur:4s;--delay:0s;"></div>
+  <div class="ripple" style="width:45px;height:18px;top:5%;left:58%;--dur:5s;--delay:1.5s;"></div>
+  <div class="ripple" style="width:35px;height:14px;top:2%;left:75%;--dur:3.5s;--delay:2.5s;"></div>
+
+  <!-- 小魚群 1 -->
+  <div class="fish-school" style="top:30%;--dur:14s;--delay:2s;">
+    <svg width="100" height="30" viewBox="0 0 100 30" fill="none">
+      <!-- 魚 1 -->
+      <ellipse cx="12" cy="10" rx="9" ry="5" fill="rgba(100,220,255,0.6)"/>
+      <path d="M3 10 L-4 6 L-4 14 Z" fill="rgba(100,220,255,0.5)"/>
+      <circle cx="18" cy="9" r="1.2" fill="rgba(0,80,120,0.8)"/>
+      <!-- 魚 2 -->
+      <ellipse cx="40" cy="18" rx="7" ry="4" fill="rgba(80,200,240,0.55)"/>
+      <path d="M33 18 L27 15 L27 21 Z" fill="rgba(80,200,240,0.45)"/>
+      <circle cx="45" cy="17" r="1" fill="rgba(0,80,120,0.8)"/>
+      <!-- 魚 3 -->
+      <ellipse cx="65" cy="8" rx="8" ry="4.5" fill="rgba(120,230,255,0.5)"/>
+      <path d="M57 8 L51 5 L51 11 Z" fill="rgba(120,230,255,0.4)"/>
+      <circle cx="71" cy="7" r="1.1" fill="rgba(0,80,120,0.8)"/>
+      <!-- 魚 4 -->
+      <ellipse cx="86" cy="22" rx="6" ry="3.5" fill="rgba(100,220,255,0.45)"/>
+      <path d="M80 22 L75 19 L75 25 Z" fill="rgba(100,220,255,0.35)"/>
+      <circle cx="91" cy="21" r="0.9" fill="rgba(0,80,120,0.8)"/>
+    </svg>
+  </div>
+
+  <!-- 小魚群 2 -->
+  <div class="fish-school" style="top:62%;--dur:18s;--delay:7s;">
+    <svg width="80" height="25" viewBox="0 0 80 25" fill="none">
+      <ellipse cx="10" cy="12" rx="8" ry="4" fill="rgba(255,180,100,0.55)"/>
+      <path d="M2 12 L-4 8 L-4 16 Z" fill="rgba(255,180,100,0.45)"/>
+      <circle cx="16" cy="11" r="1.2" fill="rgba(120,40,0,0.7)"/>
+      <ellipse cx="35" cy="6" rx="6" ry="3.5" fill="rgba(255,200,120,0.5)"/>
+      <path d="M29 6 L24 3 L24 9 Z" fill="rgba(255,200,120,0.4)"/>
+      <circle cx="39" cy="5" r="1" fill="rgba(120,40,0,0.7)"/>
+      <ellipse cx="58" cy="18" rx="7" ry="4" fill="rgba(255,160,80,0.5)"/>
+      <path d="M51 18 L46 15 L46 21 Z" fill="rgba(255,160,80,0.4)"/>
+      <circle cx="63" cy="17" r="1.1" fill="rgba(120,40,0,0.7)"/>
+    </svg>
+  </div>
+
+  <!-- 水草 -->
+  <div class="seaweed" style="left:8%;  --dur:3.2s;--delay:0s;  --from:-6deg;--to:6deg;">
+    <svg width="22" height="90" viewBox="0 0 22 90" fill="none">
+      <path d="M11 90 Q4 70 11 55 Q18 40 11 25 Q4 10 11 0" stroke="#1db87a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <ellipse cx="7" cy="42" rx="7" ry="4" fill="#26d48a" opacity="0.7" transform="rotate(-30 7 42)"/>
+      <ellipse cx="15" cy="22" rx="6" ry="3.5" fill="#26d48a" opacity="0.65" transform="rotate(25 15 22)"/>
+    </svg>
+  </div>
+  <div class="seaweed" style="left:14%; --dur:4s;  --delay:0.5s;--from:-4deg;--to:7deg;">
+    <svg width="18" height="70" viewBox="0 0 18 70" fill="none">
+      <path d="M9 70 Q3 55 9 42 Q15 29 9 15 Q4 5 9 0" stroke="#18a86e" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <ellipse cx="13" cy="30" rx="5" ry="3" fill="#22c87e" opacity="0.65" transform="rotate(20 13 30)"/>
+    </svg>
+  </div>
+  <div class="seaweed" style="right:10%;--dur:3.8s;--delay:1s;  --from:-7deg;--to:4deg;">
+    <svg width="20" height="80" viewBox="0 0 20 80" fill="none">
+      <path d="M10 80 Q3 62 10 48 Q17 34 10 18 Q4 7 10 0" stroke="#1db87a" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+      <ellipse cx="6" cy="35" rx="6" ry="3.5" fill="#26d48a" opacity="0.7" transform="rotate(-25 6 35)"/>
+      <ellipse cx="14" cy="15" rx="5" ry="3" fill="#26d48a" opacity="0.6" transform="rotate(30 14 15)"/>
+    </svg>
+  </div>
+  <div class="seaweed" style="right:17%;--dur:5s;  --delay:0.3s;--from:-5deg;--to:6deg;">
+    <svg width="16" height="60" viewBox="0 0 16 60" fill="none">
+      <path d="M8 60 Q2 47 8 36 Q14 25 8 12 Q3 4 8 0" stroke="#15946a" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <ellipse cx="12" cy="22" rx="5" ry="2.8" fill="#1ab87a" opacity="0.6" transform="rotate(22 12 22)"/>
+    </svg>
+  </div>
+
+  <!-- 珊瑚 -->
+  <div class="coral-group">
+    <svg width="405" height="130" viewBox="0 0 405 130" fill="none" style="display:block;">
+      <!-- 左側珊瑚群 -->
+      <path d="M15 130 L15 90 M15 90 L5 65 M15 90 L25 60 M15 90 L10 72 M15 90 L20 68"
+            stroke="#e05090" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="5"  cy="63" r="5" fill="#f06090"/>
+      <circle cx="25" cy="58" r="6" fill="#e8508e"/>
+      <circle cx="10" cy="70" r="4" fill="#ff70a8"/>
+      <circle cx="20" cy="66" r="4.5" fill="#f05888"/>
+
+      <path d="M45 130 L45 100 M45 100 L35 78 M45 100 L55 75 M45 100 L40 85"
+            stroke="#c040e0" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="35" cy="76" r="4.5" fill="#d050f0"/>
+      <circle cx="55" cy="73" r="5" fill="#cc44e8"/>
+      <circle cx="40" cy="83" r="3.5" fill="#e060ff"/>
+
+      <!-- 左中珊瑚 -->
+      <path d="M75 130 L75 95 M75 95 L65 68 M75 95 L85 65 M75 95 L70 78 M75 95 L80 72"
+            stroke="#ff8c42" stroke-width="2.8" stroke-linecap="round"/>
+      <circle cx="65" cy="65" r="5" fill="#ffa050"/>
+      <circle cx="85" cy="62" r="6" fill="#ff9040"/>
+      <circle cx="70" cy="75" r="3.5" fill="#ffb060"/>
+      <circle cx="80" cy="70" r="4" fill="#ff8838"/>
+
+      <!-- 海星 -->
+      <path d="M105 115 L108 105 L111 115 L120 112 L113 119 L116 129 L108 123 L100 129 L103 119 L96 112 Z"
+            fill="#ff6040" opacity="0.85"/>
+
+      <!-- 中央珊瑚岩 -->
+      <path d="M160 130 Q180 110 200 120 Q220 110 240 130 Z" fill="#1a4060" opacity="0.8"/>
+      <path d="M175 120 Q185 100 195 115 Q205 100 215 120 Z" fill="#1e4a70" opacity="0.7"/>
+
+      <!-- 右中珊瑚 -->
+      <path d="M270 130 L270 100 M270 100 L260 75 M270 100 L280 72 M270 100 L265 84"
+            stroke="#e05090" stroke-width="2.6" stroke-linecap="round"/>
+      <circle cx="260" cy="73" r="5" fill="#f06090"/>
+      <circle cx="280" cy="70" r="5.5" fill="#e8508e"/>
+      <circle cx="265" cy="82" r="3.5" fill="#ff70a8"/>
+
+      <!-- 右側珊瑚群 -->
+      <path d="M320 130 L320 92 M320 92 L308 65 M320 92 L332 62 M320 92 L314 76 M320 92 L326 70"
+            stroke="#ff8c42" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="308" cy="62" r="5.5" fill="#ffa050"/>
+      <circle cx="332" cy="59" r="6.5" fill="#ff9040"/>
+      <circle cx="314" cy="73" r="4" fill="#ffb060"/>
+      <circle cx="326" cy="67" r="4.5" fill="#ff8838"/>
+
+      <path d="M360 130 L360 98 M360 98 L350 73 M360 98 L370 70 M360 98 L355 82"
+            stroke="#c040e0" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="350" cy="70" r="4.5" fill="#d050f0"/>
+      <circle cx="370" cy="67" r="5" fill="#cc44e8"/>
+      <circle cx="355" cy="79" r="3.5" fill="#e060ff"/>
+
+      <path d="M390 130 L390 105 M390 105 L382 82 M390 105 L398 80"
+            stroke="#e05090" stroke-width="2.2" stroke-linecap="round"/>
+      <circle cx="382" cy="79" r="4" fill="#f06090"/>
+      <circle cx="398" cy="77" r="4.5" fill="#e8508e"/>
+
+      <!-- 海底沙地 -->
+      <path d="M0 125 Q50 118 100 124 Q150 130 200 122 Q250 115 300 124 Q350 130 405 122 L405 130 L0 130 Z"
+            fill="#0a2a45" opacity="0.9"/>
+    </svg>
+  </div>
+
+  <!-- 海龜主角 SVG — 斜45度俯視游泳視角 -->
+  <div class="turtle-main">
+    <svg width="260" height="220" viewBox="0 0 260 220" fill="none">
+      <g transform="rotate(-40, 130, 110)">
+
+        <!-- 後左鰭（在殼底下，先畫） -->
+        <path d="M88,148 Q68,162 52,172 Q44,176 46,168 Q54,154 72,144 Z"
+              fill="#256030" opacity="0.9"/>
+        <!-- 後右鰭 -->
+        <path d="M150,148 Q170,162 186,172 Q194,176 192,168 Q184,154 166,144 Z"
+              fill="#2d7038" opacity="0.9"/>
+
+        <!-- 龜殼本體（橢圓立體感） -->
+        <ellipse cx="119" cy="110" rx="52" ry="42" fill="#1e5c28"/>
+        <ellipse cx="119" cy="108" rx="50" ry="40" fill="#256030"/>
+        <!-- 殼面主色 -->
+        <ellipse cx="119" cy="106" rx="47" ry="37" fill="#2e7a3a"/>
+
+        <!-- 龜殼立體側面（右下陰影） -->
+        <path d="M119,69 Q163,72 166,106 Q165,140 119,143 Q75,140 72,106 Q73,72 119,69 Z"
+              fill="none" stroke="#1a4a20" stroke-width="2" opacity="0.5"/>
+
+        <!-- 龜殼六角格紋系統 -->
+        <!-- 中心大格 -->
+        <path d="M119,85 L134,94 L134,112 L119,121 L104,112 L104,94 Z"
+              fill="#368c42" stroke="#1e5020" stroke-width="1.2"/>
+        <path d="M119,89 L131,97 L131,109 L119,117 L107,109 L107,97 Z"
+              fill="#3ea050" stroke="none" opacity="0.5"/>
+
+        <!-- 上排格 -->
+        <path d="M119,85 L134,94 L134,78 L119,70 L104,78 L104,94 Z"
+              fill="#318040" stroke="#1e5020" stroke-width="1"/>
+        <!-- 左格 -->
+        <path d="M104,94 L104,112 L88,120 L78,108 L82,94 L96,86 Z"
+              fill="#308040" stroke="#1e5020" stroke-width="1"/>
+        <!-- 右格 -->
+        <path d="M134,94 L148,86 L158,96 L156,112 L144,120 L134,112 Z"
+              fill="#308040" stroke="#1e5020" stroke-width="1"/>
+        <!-- 下排格 -->
+        <path d="M104,112 L119,121 L134,112 L134,128 L119,136 L104,128 Z"
+              fill="#2e7a3c" stroke="#1e5020" stroke-width="1"/>
+        <!-- 左上小格 -->
+        <path d="M104,78 L119,70 L108,60 L93,66 L90,80 Z"
+              fill="#308040" stroke="#1e5020" stroke-width="1" opacity="0.85"/>
+        <!-- 右上小格 -->
+        <path d="M134,78 L119,70 L130,60 L145,66 L148,80 Z"
+              fill="#308040" stroke="#1e5020" stroke-width="1" opacity="0.85"/>
+
+        <!-- 殼面整體光澤 -->
+        <ellipse cx="108" cy="88" rx="22" ry="14" fill="rgba(200,255,180,0.14)"
+                 transform="rotate(-20 108 88)"/>
+        <!-- 殼邊緣高光 -->
+        <path d="M87,90 Q90,72 104,68 Q112,65 119,66"
+              stroke="rgba(180,255,160,0.25)" stroke-width="4" fill="none" stroke-linecap="round"/>
+
+        <!-- 前左鰭（較大，朝左前方伸展） -->
+        <path d="M88,96 Q65,80 44,68 Q36,64 38,72 Q46,84 62,94 Q74,102 86,104 Z"
+              fill="#256030"/>
+        <path d="M88,96 Q66,82 48,72 Q42,69 44,75 Q52,86 66,94 Q76,100 86,102 Z"
+              fill="#2e7038" opacity="0.75"/>
+
+        <!-- 前右鰭（朝右前方，透視略短） -->
+        <path d="M150,96 Q172,80 192,70 Q200,66 198,74 Q190,86 174,94 Q162,102 152,104 Z"
+              fill="#256030"/>
+        <path d="M150,96 Q170,82 188,73 Q195,70 193,76 Q185,87 170,94 Q160,100 152,102 Z"
+              fill="#2e7038" opacity="0.75"/>
+
+        <!-- 頸部 -->
+        <path d="M108,68 Q110,56 116,52" stroke="#256030" stroke-width="9"
+              fill="none" stroke-linecap="round"/>
+        <path d="M130,68 Q128,56 122,52" stroke="#256030" stroke-width="9"
+              fill="none" stroke-linecap="round"/>
+        <path d="M108,68 Q110,56 116,52" stroke="#2e7038" stroke-width="6"
+              fill="none" stroke-linecap="round"/>
+
+        <!-- 頭部外形（斜45度，稍微偏右上） -->
+        <ellipse cx="119" cy="46" rx="20" ry="17" fill="#256030"/>
+        <ellipse cx="120" cy="44" rx="18" ry="15" fill="#2e7a3a"/>
+        <!-- 臉部較亮區 -->
+        <ellipse cx="122" cy="42" rx="13" ry="11" fill="#368a44"/>
+
+        <!-- 右眼（朝向觀察者，明顯） -->
+        <circle cx="130" cy="38" r="5.5" fill="#0d1a0d"/>
+        <circle cx="131" cy="37" r="2.2" fill="white" opacity="0.95"/>
+        <circle cx="131.5" cy="37.5" r="1" fill="#0d1a0d"/>
+        <circle cx="132" cy="36" r="0.6" fill="rgba(255,255,255,0.7)"/>
+
+        <!-- 左眼（側邊，稍小） -->
+        <circle cx="110" cy="40" r="4" fill="#0d1a0d"/>
+        <circle cx="111" cy="39" r="1.6" fill="white" opacity="0.9"/>
+        <circle cx="111.5" cy="39.5" r="0.7" fill="#0d1a0d"/>
+
+        <!-- 嘴 -->
+        <path d="M113,50 Q120,55 127,51" stroke="#1a3a1a" stroke-width="1.8"
+              fill="none" stroke-linecap="round"/>
+        <!-- 鼻孔 -->
+        <ellipse cx="117" cy="46" rx="1.6" ry="1" fill="#1a3a20" transform="rotate(-10 117 46)"/>
+        <ellipse cx="123" cy="45" rx="1.6" ry="1" fill="#1a3a20" transform="rotate(10 123 45)"/>
+
+        <!-- 頭部光澤 -->
+        <ellipse cx="116" cy="38" rx="6" ry="4" fill="rgba(200,255,180,0.18)"
+                 transform="rotate(-20 116 38)"/>
+
+        <!-- 尾巴 -->
+        <path d="M112,143 Q116,155 119,162 Q122,155 126,143"
+              fill="#1e5028" stroke="#256030" stroke-width="1"/>
+
+      </g>
+    </svg>
+  </div>
+
+  <!-- 浮動 Emoji 貼紙 -->
+  <div class="sticker" style="top:22%;left:8%; --size:24px;--dur:3.5s;--delay:0s;  --rot:-10deg;">🐠</div>
+  <div class="sticker" style="top:20%;right:7%;--size:20px;--dur:4s;  --delay:0.8s;--rot:8deg;">🌊</div>
+  <div class="sticker" style="top:72%;left:6%;--size:18px;--dur:3.2s;--delay:1.5s;--rot:-6deg;">🦀</div>
+  <div class="sticker" style="top:75%;right:5%;--size:22px;--dur:4.5s;--delay:0.4s;--rot:12deg;">🐚</div>
+
+  <!-- 文字層 -->
+  <div class="content">
+    <div class="top-section">
+      <div class="label">XIAOLIUQIU · 小琉球</div>
+      <div class="main-title">
+        海&thinsp;龜
+        <span class="en">SEA TURTLE · 綠蠵龜的故鄉</span>
+      </div>
+      <div class="tagline">
+        牠們在這片海悠游了千年 🐢<br/>
+        等你來，<strong>與牠四目相對</strong><br/>
+        那一刻，整個海洋都安靜了 🌊
+      </div>
+    </div>
+
+    <!-- 中間浮動卡片 -->
+    <div class="mid-card">
+      <div class="quote">「遇見海龜，是小琉球給你的禮物」</div>
+      <div class="sub-quote">每日浮潛行程・水下導覽・限量預約</div>
+    </div>
+
+    <!-- 底部資訊 -->
+    <div class="bottom-section">
+      <div class="divider"></div>
+      <div class="info-row">
+        <div class="info-chip" style="--bd:1.2s;--bdelay:0s;">🐢 海龜浮潛</div>
+        <div class="info-chip" style="--bd:1.2s;--bdelay:0.4s;">🌊 潮間帶</div>
+        <div class="info-chip" style="--bd:1.2s;--bdelay:0.8s;">📸 祕境打卡</div>
+      </div>
+      <div class="hostel-name">陽光小琉球民宿</div>
+      <div class="hostel-sub">小樂 · 你的島嶼小隊長 🌴</div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

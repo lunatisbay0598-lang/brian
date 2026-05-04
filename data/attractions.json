@@ -1,0 +1,134 @@
+{
+  "attractions": [
+    {
+      "name": "美人洞",
+      "type": "景觀/珊瑚礁岩洞",
+      "ticket": "套票全票120元（含烏鬼洞+山豬溝）",
+      "best_time": "早上人少時",
+      "tip": "拍照角度要站高一點，背景是海的那種畫面超美！📸",
+      "hidden_gem": false,
+      "location": "小琉球中部西岸"
+    },
+    {
+      "name": "烏鬼洞",
+      "type": "景觀/珊瑚礁岩洞",
+      "ticket": "套票全票120元（含美人洞+山豬溝）",
+      "best_time": "早上或傍晚",
+      "tip": "珊瑚礁岩地形複雜，山景海景俱佳，有神秘歷史典故！",
+      "hidden_gem": false,
+      "location": "小琉球西南方"
+    },
+    {
+      "name": "山豬溝生態步道",
+      "type": "生態步道/熱帶雨林",
+      "ticket": "套票全票120元（含美人洞+烏鬼洞）",
+      "best_time": "早上涼爽時",
+      "tip": "全長760公尺約30分鐘，全台保留最完整原始熱帶植相，超療癒！",
+      "hidden_gem": false,
+      "note": "三景點一票暢遊：全票120元、優待票100元、半票80元"
+    },
+    {
+      "name": "花瓶岩",
+      "type": "地標/景觀",
+      "ticket": "免費",
+      "best_time": "日出或日落時分",
+      "tip": "小琉球經典地標，明信片取景地，隨四季展現不同風貌！",
+      "hidden_gem": false,
+      "snorkeling": true,
+      "sea_turtle": true
+    },
+    {
+      "name": "蛤板灣（威尼斯沙灘）",
+      "type": "沙灘/海龜保護區",
+      "ticket": "潮間帶保育費60元/人（2025起）",
+      "best_time": "白天（5/1-10/31晚間8點至隔日5點禁止進入）",
+      "tip": "小琉球最大白色貝殼沙灘，綠蠵龜保護區，是看龜超熱門地點！🐢",
+      "hidden_gem": false,
+      "sea_turtle": true,
+      "warning": "龜卵保護期：每年5/1-10/31 晚間8點至隔日早上5點禁止進入"
+    },
+    {
+      "name": "龍蝦洞",
+      "type": "浮潛/景觀",
+      "ticket": "免費（核心區2025起禁止進入）",
+      "best_time": "上午海況好時",
+      "tip": "軟珊瑚地形豐富，海龜出沒率超高！記得找有執照的教練帶唷 🐢",
+      "hidden_gem": false,
+      "sea_turtle": true,
+      "warning": "2025年7月起龍蝦洞核心區禁止人員進入"
+    },
+    {
+      "name": "肚仔坪潮間帶",
+      "type": "潮間帶生態",
+      "ticket": "需預約導覽，海洋保育費60元/人（2025起）",
+      "best_time": "退潮時",
+      "tip": "寬廣海蝕礁平台，珊瑚群、海膽、海星、硨磲貝、海參超豐富！",
+      "hidden_gem": false,
+      "booking_required": true,
+      "booking_url": "https://liuchiu-intertidal.tw/",
+      "max_capacity": "同一時段限300人"
+    },
+    {
+      "name": "杉福生態廊道",
+      "type": "潮間帶生態",
+      "ticket": "需預約導覽，海洋保育費60元/人（2025起）",
+      "best_time": "退潮時",
+      "tip": "可以看到超多海星、寄居蟹！記得穿防滑鞋 🌊",
+      "hidden_gem": false,
+      "booking_required": true,
+      "max_capacity": "同一時段限300人"
+    },
+    {
+      "name": "漁埕尾潮間帶",
+      "type": "潮間帶生態",
+      "ticket": "需預約導覽，海洋保育費60元/人（2025起）",
+      "best_time": "退潮時",
+      "tip": "豐富多樣海洋生物：海膽、硨磲貝、海參、陽燧足都有！",
+      "hidden_gem": false,
+      "booking_required": true,
+      "max_capacity": "同一時段限300人"
+    },
+    {
+      "name": "厚石魚澳（中澳沙灘）",
+      "type": "沙灘/浮潛",
+      "ticket": "免費",
+      "best_time": "全天",
+      "tip": "最適合初學者浮潛的潛點！也可以玩SUP，離白沙港最近很方便。",
+      "hidden_gem": false,
+      "snorkeling": true
+    },
+    {
+      "name": "後山夕陽觀景台（落日亭）",
+      "type": "景觀/日落",
+      "ticket": "免費",
+      "best_time": "傍晚 5-6 點",
+      "tip": "無遮蔽物，超安靜，帶杯咖啡看夕陽超Chill，也是觀星絕佳地點 ☕",
+      "hidden_gem": true
+    },
+    {
+      "name": "白燈塔",
+      "type": "歷史地標",
+      "ticket": "免費",
+      "best_time": "白天",
+      "tip": "日據時代建造，與鵝鑾鼻燈塔同級的國際性燈塔，居高臨下超壯觀！",
+      "hidden_gem": false
+    },
+    {
+      "name": "小琉球老街",
+      "type": "美食/購物",
+      "ticket": "免費",
+      "best_time": "傍晚",
+      "tip": "烤魷魚、麻花捲、海龜燒、愛玉必吃！記得帶現金！",
+      "hidden_gem": false
+    },
+    {
+      "name": "鹿粼梅花鹿園區",
+      "type": "生態體驗（新景點）",
+      "ticket": "請洽詢",
+      "best_time": "白天",
+      "tip": "新開幕景點！可以餵鹿跟超可愛梅花鹿拍照，親子超推！🦌",
+      "hidden_gem": false,
+      "new": true
+    }
+  ]
+}

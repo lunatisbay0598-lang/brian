@@ -1,0 +1,20 @@
+{
+  "hostel_name": "小琉球陽光民宿",
+  "assistant_name": "小樂",
+  "language": "zh-TW",
+  "check_in_time": "15:00",
+  "check_out_time": "11:00",
+  "contact": {
+    "phone": "",
+    "line_id": "brian711",
+    "instagram": ""
+  },
+  "owner": {
+    "line_display_id": "brian711",
+    "line_user_id": ""
+  },
+  "location": {
+    "island": "小琉球",
+    "address": ""
+  }
+}

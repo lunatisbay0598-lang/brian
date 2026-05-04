@@ -1,0 +1,68 @@
+{
+  "sea_turtle_overview": {
+    "species": ["綠蠵龜", "玳瑁"],
+    "population": {
+      "average_per_month": 637,
+      "peak_month": "11月（最高紀錄981隻次）",
+      "record_high": "2021年空拍805隻",
+      "identified_individuals": "國立台灣海洋大學自2011年起記錄163隻不同個體"
+    },
+    "status": "近年數量逐年成長，小琉球是全球綠蠵龜密度最高地點之一",
+    "note": "全年可見，春夏最活躍（3-10月）"
+  },
+
+  "best_viewing": {
+    "locations": [
+      { "name": "花瓶岩", "note": "岸邊就能看到！不需下水", "rating": "⭐⭐⭐⭐⭐" },
+      { "name": "大福漁港", "note": "至少15隻常駐，箱網附近密集", "rating": "⭐⭐⭐⭐⭐" },
+      { "name": "蛤板灣", "note": "白沙灘海龜保護區，產卵重要區域", "rating": "⭐⭐⭐⭐" },
+      { "name": "杉福漁港", "note": "退潮時容易在礁石區發現", "rating": "⭐⭐⭐⭐" },
+      { "name": "龍蝦洞", "note": "浮潛時高機率相遇（核心區已管制）", "rating": "⭐⭐⭐⭐" },
+      { "name": "肚仔坪", "note": "潮間帶導覽時常有機會遇見", "rating": "⭐⭐⭐" },
+      { "name": "漁埕尾", "note": "靜謐區域，偶有海龜出沒", "rating": "⭐⭐⭐" }
+    ],
+    "best_months": [4, 5, 6, 7, 8, 9, 10, 11],
+    "nesting_season": "5月-10月（高峰7、8月）",
+    "year_round": true
+  },
+
+  "conservation_rules": {
+    "title": "友善賞龜五不原則",
+    "rules": [
+      "🚫 不觸碰",
+      "🚫 不打擾",
+      "🚫 不餵食",
+      "🚫 不追逐",
+      "🚫 不傷害"
+    ],
+    "penalty": "觸碰海龜罰款 6萬-30萬元（依《野生動物保育法》）",
+    "protected_status": "一級保育動物",
+    "report_channels": {
+      "coast_guard": "海巡署 118",
+      "pingtung_county": "屏東縣動物保護及保育科 08-7653860"
+    },
+    "beach_rules": {
+      "wanbi_bay": "蛤板灣：每年5/1-10/31 晚間8點至隔日早上5點禁止進入（保護龜卵）",
+      "no_fireworks": "禁止施放煙火（避免驚擾產卵母龜）"
+    }
+  },
+
+  "recent_news": {
+    "2024": [
+      "海保署與國家海生博物館在肚仔坪為產卵母龜安裝衛星發報器，追蹤母龜行蹤",
+      "龍蝦洞核心區2025年7月起禁止人員進入（保育加強）",
+      "珊瑚礁覆蓋率平均僅11.9%，監察院糾正相關機關重觀光輕生態"
+    ],
+    "conservation_volunteers": "島民自2009年起自發組織志工隊，每週清漁網，已連續多年不間斷"
+  },
+
+  "snorkeling_tips": {
+    "best_season": "4-5月、9-10月（能見度最佳）",
+    "visibility": {
+      "peak": "15-20公尺（4-5月、9-10月）",
+      "summer": "8-12公尺（6-8月，浮游生物較多）",
+      "winter": "5-8公尺（冬季）"
+    },
+    "encounter_probability": "小琉球是全球少數在浮潛時幾乎必定能遇到海龜的地點"
+  }
+}

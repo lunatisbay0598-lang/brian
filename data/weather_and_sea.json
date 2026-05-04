@@ -1,0 +1,90 @@
+{
+  "island_overview": {
+    "location": "屏東縣琉球鄉，位於台灣西南海域",
+    "climate_type": "熱帶季風型氣候，全年溫暖",
+    "annual_avg_temp": "26°C",
+    "note": "小琉球全年皆可出遊，各季節各有不同的迷人之處！"
+  },
+
+  "seasons": [
+    {
+      "name": "春季",
+      "months": [3, 4, 5],
+      "avg_temp_c": "22–28",
+      "weather_desc": "溫暖舒適，偶有短暫陣雨，雨後空氣超清新",
+      "sea_visibility_m": "10–20",
+      "sea_condition": "漸趨平穩，浮潛絕佳入門季節",
+      "water_temp_c": "24–27",
+      "travel_advice": "最適合浮潛的季節！人潮不多，水下能見度開始變好，是小樂最推薦的旺季前夕唷！✨",
+      "things_to_note": ["偶有春雨，帶件薄外套", "清明前後可能有霧"]
+    },
+    {
+      "name": "夏季",
+      "months": [6, 7, 8],
+      "avg_temp_c": "28–35",
+      "weather_desc": "高溫晴朗，陽光超熱情，是旅遊旺季",
+      "sea_visibility_m": "8–15",
+      "sea_condition": "平穩，適合浮潛、SUP、玻璃船等各種海上活動",
+      "water_temp_c": "27–30",
+      "travel_advice": "夏天人超多，建議提早訂房！防曬一定要擦厚一點，這裡的太陽不是開玩笑的 ☀️",
+      "typhoon_risk": true,
+      "typhoon_note": "颱風季節（6–10月），出發前記得查氣象局，颱風來時渡輪可能停航",
+      "things_to_note": ["防曬乳至少 SPF50", "帽子和防曬衣建議自備", "旺季房間要提早預訂（至少提前1個月）"]
+    },
+    {
+      "name": "秋季",
+      "months": [9, 10, 11],
+      "avg_temp_c": "24–30",
+      "weather_desc": "溫度稍降，秋高氣爽，仍有颱風尾巴風險",
+      "sea_visibility_m": "10–20",
+      "sea_condition": "9–10月能見度最佳，水下超清澈，是進階浮潛愛好者的天堂",
+      "water_temp_c": "25–28",
+      "travel_advice": "小樂私心最愛的季節！水下世界超美，人潮也比夏天少，CP值超高～ 🐢",
+      "typhoon_risk": true,
+      "typhoon_note": "10月前仍有颱風可能，出發前確認氣象",
+      "things_to_note": ["10月後東北季風漸強，夜晚記得帶薄外套", "部分水上活動業者10月後縮短營業"]
+    },
+    {
+      "name": "冬季",
+      "months": [12, 1, 2],
+      "avg_temp_c": "18–24",
+      "weather_desc": "東北季風期，海上風浪較大，島上有種蕭瑟的靜謐美感",
+      "sea_visibility_m": "5–10",
+      "sea_condition": "浪較大，部分浮潛點需視海況決定，建議諮詢教練",
+      "water_temp_c": "20–23",
+      "travel_advice": "適合喜歡靜靜感受島嶼氛圍的旅人，人少、寧靜、別有風味。潮間帶觀察超棒！",
+      "ferry_risk": "東北季風強時偶有渡輪停航或班次減少，建議隨時注意港口公告",
+      "things_to_note": ["攜帶防風外套", "確認渡輪班次及海況再出發", "部分海上活動可能停辦"]
+    }
+  ],
+
+  "sea_conditions_detail": {
+    "best_snorkeling_months": [4, 5, 9, 10],
+    "best_snorkeling_spots": ["龍蝦洞", "肚仔坪潮間帶", "杉福生態廊道", "美人洞外海"],
+    "typical_visibility": {
+      "peak": "15–20 公尺（4–5月、9–10月）",
+      "summer": "8–12 公尺（6–8月，浮游生物較多）",
+      "winter": "5–8 公尺（冬季，風浪影響）"
+    },
+    "marine_life_calendar": [
+      { "creature": "海龜 🐢", "best_months": [3, 4, 5, 6, 7, 8, 9, 10], "note": "全年可見，春夏較活躍" },
+      { "creature": "曼波魚", "best_months": [3, 4, 5], "note": "春季偶爾出現在龍蝦洞附近" },
+      { "creature": "熱帶魚群", "best_months": [4, 5, 6, 7, 8, 9, 10], "note": "珊瑚礁周邊全年可見" },
+      { "creature": "寄居蟹、海星", "best_months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "note": "潮間帶全年皆有" }
+    ],
+    "ferry_info": {
+      "from_port": "東港白沙港",
+      "travel_time_min": 30,
+      "frequency": "每天多班，約每1–1.5小時一班",
+      "cancel_condition": "浪高超過1.5公尺或有颱風警報時可能停航",
+      "tip": "建議出發前查詢『東琉線交通船』動態，冬天尤其重要！"
+    }
+  },
+
+  "weather_tips_by_xiaole": {
+    "summer_warning": "夏天陽光超猛！小樂強烈建議防曬乳每兩小時補一次，不然回去會後悔的啦 😅",
+    "winter_comfort": "冬天來的旅伴，記得帶件防風外套，島上海風頗涼的，但也別有一種迷人的蕭瑟感唷",
+    "typhoon_protocol": "颱風來的時候，安全第一！小樂會提前通知大家，大家照顧好自己比什麼都重要 🙏",
+    "rain_day_suggestion": "下雨天也別傷心！老街美食、老街漫步、在民宿喝咖啡看雨打海面，也是小琉球的特別體驗 ☕"
+  }
+}

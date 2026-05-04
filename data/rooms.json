@@ -1,0 +1,31 @@
+{
+  "rooms": [
+    {
+      "id": "double_sea",
+      "name": "海景雙人房",
+      "capacity": 2,
+      "price_weekday": 2800,
+      "price_weekend": 3500,
+      "amenities": ["冷氣", "熱水澡", "WiFi", "海景陽台", "盥洗備品"],
+      "description": "早起就能看到太陽從海面升起，浪漫指數爆表！✨"
+    },
+    {
+      "id": "family",
+      "name": "家庭四人房",
+      "capacity": 4,
+      "price_weekday": 4800,
+      "price_weekend": 5800,
+      "amenities": ["冷氣", "熱水澡", "WiFi", "兒童備品", "盥洗備品"],
+      "description": "全家一起來島上冒險，這間就是你們的秘密基地！🏠"
+    },
+    {
+      "id": "single",
+      "name": "背包客單人房",
+      "capacity": 1,
+      "price_weekday": 1200,
+      "price_weekend": 1500,
+      "amenities": ["冷氣", "熱水澡", "WiFi", "共用衛浴"],
+      "description": "一個人來島上充電也超棒，床很舒服睡到不想起來那種！😴"
+    }
+  ]
+}

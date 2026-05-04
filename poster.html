@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>小琉球月牙灣民宿 — 房型介紹</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background: linear-gradient(135deg, #0a4f7a 0%, #0d7fb5 50%, #1ab5e8 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 40px 20px;
+    }
+
+    .poster {
+      width: 900px;
+      background: rgba(255,255,255,0.97);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.35);
+    }
+
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, #006994, #0099cc, #00bcd4);
+      color: white;
+      text-align: center;
+      padding: 50px 30px 40px;
+      position: relative;
+      overflow: hidden;
+    }
+    .header::before {
+      content: '🌊';
+      font-size: 120px;
+      position: absolute;
+      left: -20px;
+      top: -10px;
+      opacity: 0.15;
+    }
+    .header::after {
+      content: '🐢';
+      font-size: 120px;
+      position: absolute;
+      right: -20px;
+      bottom: -20px;
+      opacity: 0.15;
+    }
+    .header .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.25);
+      border: 1px solid rgba(255,255,255,0.4);
+      border-radius: 20px;
+      padding: 6px 18px;
+      font-size: 13px;
+      letter-spacing: 2px;
+      margin-bottom: 14px;
+    }
+    .header h1 {
+      font-size: 52px;
+      font-weight: 900;
+      letter-spacing: 4px;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+      line-height: 1.2;
+    }
+    .header h1 span {
+      color: #ffe066;
+    }
+    .header p {
+      font-size: 16px;
+      opacity: 0.9;
+      margin-top: 10px;
+      letter-spacing: 1px;
+    }
+
+    /* Rooms Section */
+    .rooms-section {
+      padding: 40px 40px 30px;
+    }
+    .section-title {
+      text-align: center;
+      font-size: 20px;
+      font-weight: 700;
+      color: #006994;
+      margin-bottom: 30px;
+      letter-spacing: 2px;
+    }
+    .section-title::after {
+      content: '';
+      display: block;
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(90deg, #006994, #00bcd4);
+      margin: 8px auto 0;
+      border-radius: 2px;
+    }
+
+    .rooms-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .room-card {
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(0,100,150,0.12);
+      border: 1px solid rgba(0,153,204,0.15);
+      transition: transform 0.2s;
+    }
+    .room-card:hover { transform: translateY(-4px); }
+
+    .room-photo {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      display: block;
+      background: #e0f4fc;
+      position: relative;
+    }
+    .room-photo-placeholder {
+      width: 100%;
+      height: 180px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 48px;
+      background: linear-gradient(135deg, #e0f4fc, #b3e5fc);
+      color: #006994;
+      gap: 6px;
+    }
+    .room-photo-placeholder span {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      opacity: 0.5;
+    }
+
+    .room-info {
+      padding: 18px;
+      background: white;
+    }
+    .room-name {
+      font-size: 18px;
+      font-weight: 900;
+      color: #004d6e;
+      margin-bottom: 4px;
+    }
+    .room-capacity {
+      font-size: 12px;
+      color: #888;
+      margin-bottom: 12px;
+    }
+    .room-desc {
+      font-size: 13px;
+      color: #555;
+      line-height: 1.6;
+      margin-bottom: 14px;
+      min-height: 42px;
+    }
+
+    .price-box {
+      background: linear-gradient(135deg, #e8f8fd, #d0f0fc);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+    }
+    .price-row + .price-row { margin-top: 6px; }
+    .price-label { color: #555; }
+    .price-value {
+      font-weight: 900;
+      color: #0077aa;
+      font-size: 16px;
+    }
+    .price-value .unit { font-size: 11px; font-weight: 400; color: #888; }
+
+    .amenities {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .tag {
+      background: #f0faff;
+      border: 1px solid #b3e0f5;
+      color: #0077aa;
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 20px;
+    }
+
+    /* Highlight cards */
+    .room-card:nth-child(1) .room-photo-placeholder { background: linear-gradient(135deg, #e0f7ff, #80d8ff); }
+    .room-card:nth-child(2) .room-photo-placeholder { background: linear-gradient(135deg, #fff3e0, #ffe0b2); }
+    .room-card:nth-child(3) .room-photo-placeholder { background: linear-gradient(135deg, #e8f5e9, #c8e6c9); }
+
+    /* CTA / Footer */
+    .footer {
+      background: linear-gradient(135deg, #004d6e, #006994);
+      color: white;
+      text-align: center;
+      padding: 32px 20px;
+    }
+    .footer .cta {
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+    }
+    .footer .contact {
+      font-size: 14px;
+      opacity: 0.85;
+      letter-spacing: 1px;
+    }
+    .footer .note {
+      margin-top: 14px;
+      font-size: 12px;
+      opacity: 0.6;
+    }
+    .emoji-row {
+      font-size: 28px;
+      margin-bottom: 10px;
+      letter-spacing: 8px;
+    }
+
+    /* Photo hint */
+    .photo-hint {
+      text-align: center;
+      font-size: 12px;
+      color: #aaa;
+      margin-top: 8px;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+  <div class="poster">
+
+    <!-- Header -->
+    <div class="header">
+      <div class="badge">🌴 XIAOLIUQIU · 小琉球</div>
+      <h1>月牙灣<span>民宿</span></h1>
+      <p>島嶼最美的角落，等你來住一晚 🌊</p>
+    </div>
+
+    <!-- Rooms -->
+    <div class="rooms-section">
+      <div class="section-title">✨ 精選房型一覽 ✨</div>
+
+      <div class="rooms-grid">
+
+        <!-- 海景雙人房 -->
+        <div class="room-card">
+          <img class="room-photo" src="https://smilevivi.com/wp-content/uploads/2023/03/Lunatis-Bay-19.jpg" alt="海景雙人房">
+          <div class="room-info">
+            <div class="room-name">🌊 海景雙人房</div>
+            <div class="room-capacity">👥 最多 2 人入住</div>
+            <div class="room-desc">早起就能看到太陽從海面升起，浪漫指數爆表！✨</div>
+            <div class="price-box">
+              <div class="price-row">
+                <span class="price-label">平日（週一～四）</span>
+                <span class="price-value">$2,800 <span class="unit">/晚</span></span>
+              </div>
+              <div class="price-row">
+                <span class="price-label">假日（週五～日）</span>
+                <span class="price-value">$3,500 <span class="unit">/晚</span></span>
+              </div>
+            </div>
+            <div class="amenities">
+              <span class="tag">冷氣</span>
+              <span class="tag">熱水澡</span>
+              <span class="tag">WiFi</span>
+              <span class="tag">海景陽台</span>
+              <span class="tag">盥洗備品</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 家庭四人房 -->
+        <div class="room-card">
+          <img class="room-photo" src="https://smilevivi.com/wp-content/uploads/2023/03/Lunatis-Bay-21.jpg" alt="家庭四人房">
+          <div class="room-info">
+            <div class="room-name">🏠 家庭四人房</div>
+            <div class="room-capacity">👨‍👩‍👧‍👦 最多 4 人入住</div>
+            <div class="room-desc">全家一起來島上冒險，這間就是你們的秘密基地！🏠</div>
+            <div class="price-box">
+              <div class="price-row">
+                <span class="price-label">平日（週一～四）</span>
+                <span class="price-value">$4,800 <span class="unit">/晚</span></span>
+              </div>
+              <div class="price-row">
+                <span class="price-label">假日（週五～日）</span>
+                <span class="price-value">$5,800 <span class="unit">/晚</span></span>
+              </div>
+            </div>
+            <div class="amenities">
+              <span class="tag">冷氣</span>
+              <span class="tag">熱水澡</span>
+              <span class="tag">WiFi</span>
+              <span class="tag">兒童備品</span>
+              <span class="tag">盥洗備品</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 背包客單人房 -->
+        <div class="room-card">
+          <img class="room-photo" src="https://smilevivi.com/wp-content/uploads/2023/03/Lunatis-Bay-24.jpg" alt="背包客單人房">
+          <div class="room-info">
+            <div class="room-name">🎒 背包客單人房</div>
+            <div class="room-capacity">🧍 1 人入住</div>
+            <div class="room-desc">一個人來島上充電也超棒，床很舒服睡到不想起來！😴</div>
+            <div class="price-box">
+              <div class="price-row">
+                <span class="price-label">平日（週一～四）</span>
+                <span class="price-value">$1,200 <span class="unit">/晚</span></span>
+              </div>
+              <div class="price-row">
+                <span class="price-label">假日（週五～日）</span>
+                <span class="price-value">$1,500 <span class="unit">/晚</span></span>
+              </div>
+            </div>
+            <div class="amenities">
+              <span class="tag">冷氣</span>
+              <span class="tag">熱水澡</span>
+              <span class="tag">WiFi</span>
+              <span class="tag">共用衛浴</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+      <div class="emoji-row">🌊 🐢 ☀️ 🌴 ✨</div>
+      <div class="cta">立即預訂，島嶼等你！</div>
+      <div class="contact">📲 聯繫小樂為你安排最棒的入住體驗</div>
+      <div class="note">※ 價格含早餐咖啡 ☕ · 退房時間 11:00 · 入住時間 15:00</div>
+    </div>
+
+  </div>
+</body>
+</html>

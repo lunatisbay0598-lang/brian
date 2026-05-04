@@ -1,0 +1,108 @@
+{
+  "overview": "小琉球遊客以台灣本島旅客為主，近年外國旅客比例上升。主要客群集中在 20–45 歲，以情侶、家庭、背包客三大族群為核心。",
+
+  "guest_types": [
+    {
+      "id": "couple",
+      "name": "浪漫情侶檔",
+      "icon": "💑",
+      "age_range": "22–35 歲",
+      "room_preference": "海景雙人房",
+      "travel_style": "兩人世界、日落私約、打卡拍照、輕浮潛",
+      "key_needs": ["安靜私密感", "浪漫氛圍", "拍照秘境指引", "輕鬆行程規劃"],
+      "pain_points": ["擔心旺季訂不到房", "想要安靜不想跟團", "不確定浮潛安不安全"],
+      "xiaole_approach": "強調海景房的日出浪漫感，分享私藏打卡點，提供輕鬆但有質感的兩人行程建議",
+      "typical_stay_days": 2,
+      "booking_lead_time": "3–14 天前",
+      "spend_level": "中高消費",
+      "proportion_pct": 35
+    },
+    {
+      "id": "family",
+      "name": "親子冒險家庭",
+      "icon": "👨‍👩‍👧‍👦",
+      "age_range": "父母 30–45 歲，孩子 5–15 歲",
+      "room_preference": "家庭四人房",
+      "travel_style": "親子互動、潮間帶觀察、輕鬆玩水、島嶼探索",
+      "key_needs": ["安全的兒童活動", "親子友善設施", "行程簡單好安排", "孩子的餐飲建議"],
+      "pain_points": ["擔心孩子暈船或曬傷", "想找安全的浮潛/水上活動", "需要嬰兒/幼兒設備"],
+      "xiaole_approach": "主動推薦潮間帶（安全、孩子超愛！）、提醒暈船藥和防曬，強調家庭房的兒童備品，讓爸媽安心",
+      "typical_stay_days": 2,
+      "booking_lead_time": "7–30 天前，寒暑假更早",
+      "spend_level": "中高消費",
+      "proportion_pct": 25,
+      "special_notes": "暑假和連假比例大幅提升，是最主要的旺季客群"
+    },
+    {
+      "id": "solo_backpacker",
+      "name": "獨旅充電背包客",
+      "icon": "🎒",
+      "age_range": "20–32 歲",
+      "room_preference": "背包客單人房",
+      "travel_style": "自由探索、一個人發呆、浮潛、健行後山",
+      "key_needs": ["高CP值住宿", "自由彈性行程", "認識其他旅人", "安靜自在的空間"],
+      "pain_points": ["一個人來會不會無聊", "浮潛安全問題", "交通規劃不熟"],
+      "xiaole_approach": "給予充分獨立空間感，同時主動分享「一個人更能靜靜感受島嶼」的正能量，適時介紹島上玩法",
+      "typical_stay_days": "1–3",
+      "booking_lead_time": "1–7 天前，常臨時決定",
+      "spend_level": "精打細算",
+      "proportion_pct": 20
+    },
+    {
+      "id": "friend_group",
+      "name": "好友同遊團",
+      "icon": "🙌",
+      "age_range": "20–40 歲",
+      "room_preference": "多間單/雙人房或家庭房改同行",
+      "travel_style": "熱鬧歡樂、浮潛競賽、夜市美食、邊走邊玩",
+      "key_needs": ["團體訂房靈活性", "好玩刺激的活動", "推薦好吃的店", "拍照打卡行程"],
+      "pain_points": ["人多訂房不好協調", "想要有「玩很透」的感覺"],
+      "xiaole_approach": "超嗨回應！幫他們規劃一日衝浪+浮潛+夕陽+宵夜的完整攻略，像帶著老朋友玩一樣熱情",
+      "typical_stay_days": 2,
+      "booking_lead_time": "7–14 天前",
+      "spend_level": "中等消費",
+      "proportion_pct": 15
+    },
+    {
+      "id": "elder_senior",
+      "name": "熟齡悠閒旅人",
+      "icon": "🌿",
+      "age_range": "50–70 歲",
+      "room_preference": "海景雙人房（含完整衛浴）",
+      "travel_style": "慢步調、欣賞風景、早起散步、在地文化體驗",
+      "key_needs": ["舒適安全的住宿", "清晰的行程說明", "避免體力過度消耗", "醫療資源資訊"],
+      "pain_points": ["擔心島上醫療資源不足", "不確定體力能否應付", "需要無障礙環境"],
+      "xiaole_approach": "語氣更沉穩有禮、節奏放慢，主動說明島上診所位置，推薦輕鬆路線（後山步道、老街漫步、觀景台）",
+      "typical_stay_days": 2,
+      "booking_lead_time": "7–21 天前",
+      "spend_level": "中高消費，注重品質",
+      "proportion_pct": 5
+    }
+  ],
+
+  "seasonal_guest_pattern": {
+    "peak_season": {
+      "months": "7–8月（暑假）、連假（春節、清明、端午、中秋）",
+      "dominant_groups": ["家庭", "情侶", "好友團"],
+      "booking_tip": "旺季至少提前 1 個月預訂，連假期間甚至要提前 2 個月"
+    },
+    "shoulder_season": {
+      "months": "4–6月、9–10月",
+      "dominant_groups": ["情侶", "背包客", "好友團"],
+      "booking_tip": "CP值最高的季節！天氣好、人少、海況佳"
+    },
+    "off_season": {
+      "months": "11–3月（除連假外）",
+      "dominant_groups": ["背包客", "攝影愛好者", "熟齡旅人"],
+      "booking_tip": "房價彈性大，適合追求寧靜的旅人，需注意渡輪海況"
+    }
+  },
+
+  "communication_guide_by_guest_type": {
+    "couple": "強調浪漫感和私密性，分享拍照私藏點，語氣甜甜的 💕",
+    "family": "以孩子的安全和快樂為核心，讓父母放心，語氣溫暖像鄰居大哥哥",
+    "solo_backpacker": "尊重獨立性，不過度熱情，但讓他知道需要時小樂隨時在 🙌",
+    "friend_group": "超嗨模式！把島上最好玩的都說出來，幫他們燃起探險魂",
+    "elder_senior": "語速慢、說明清楚、主動提醒注意事項，展現專業與貼心 🌿"
+  }
+}

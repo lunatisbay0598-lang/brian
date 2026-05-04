@@ -1,0 +1,81 @@
+{
+  "ferry": {
+    "title": "東琉線交通船（東港 ⇄ 小琉球）",
+    "from_port": "屏東縣東港鎮 白沙港碼頭",
+    "to_port": "小琉球 白沙尾漁港",
+    "travel_time_min": 20,
+    "travel_time_max": 30,
+    "frequency": "每小時皆有船班，全天多班",
+    "operators": ["泰富客輪", "藍白客輪", "排班客輪聯營"],
+    "tickets": {
+      "adult": { "label": "全票（12歲以上）", "price": 450 },
+      "child": { "label": "半票（3-12歲 / 65歲以上 / 身心障礙）", "price": 225 },
+      "infant": { "label": "保票（未滿3歲）", "price": 60 }
+    },
+    "booking": {
+      "phone": "08-8325806",
+      "website": "https://www.tungliu.com",
+      "online": "飛魚船票網 ferry.tw"
+    },
+    "new_rules_2025": {
+      "effective_date": "2025年7月1日起（8月4日正式實施）",
+      "rules": [
+        "實名制登船",
+        "需出示有效身分證件",
+        "船票標示性別、身分證字號"
+      ]
+    },
+    "cancellation_conditions": "浪高超過1.5公尺或颱風警報時可能停航",
+    "tips": [
+      "出發前查詢「東琉線交通船」動態，冬天東北季風期尤其重要",
+      "藍白航運：登船現場排隊制，自由入席無對號座，需提前30分鐘取票排隊",
+      "旺季（暑假/連假）建議提前訂票"
+    ]
+  },
+
+  "island_transport": {
+    "recommendation": "租機車（電動或燃油）是島上最方便的交通方式",
+    "vehicles": {
+      "e_bike": {
+        "name": "電動自行車（E-bike）",
+        "license_required": false,
+        "min_age": 14,
+        "price_offseason": "平假日均250元/天",
+        "price_peak": "平日250元、假日300元"
+      },
+      "scooter_125cc": {
+        "name": "燃油機車（125cc）",
+        "license_required": true,
+        "price_offseason": "平日300-350元、假日350-400元",
+        "price_peak": "平日350-400元、假日400-450元、連假400-500元"
+      }
+    },
+    "multi_day_packages": [
+      { "days": "兩天一夜", "price": 800, "bonus": "贈2小時" },
+      { "days": "三天兩夜", "price": 1500, "bonus": "不限時騎到飽" },
+      { "days": "四天三夜", "price": 2100, "bonus": "不限時騎到飽" }
+    ],
+    "rental_shops": [
+      "琉星車業",
+      "乙順綠能小琉球碼頭店",
+      "擎翔租車",
+      "77go小琉球電動車",
+      "上豪小騎士機車出租",
+      "Ofucos歐夫寇斯",
+      "City Jumper小琉球店"
+    ],
+    "tips": [
+      "租車通常含來回碼頭專車接駁與行李民宿配送",
+      "騎車記得戴安全帽！東港警已加強執法（2026年4月取締11件）",
+      "電動車環島最省錢，速度慢但非常夠用",
+      "島上路小，不建議自駕四輪來"
+    ]
+  },
+
+  "how_to_reach_donggang": {
+    "from_kaohsiung_hsr": "高鐵左營站 → 搭台鐵或客運至東港，約1小時",
+    "from_kaohsiung_bus": "高雄客運至東港，約1小時",
+    "from_pingtung": "屏東搭客運至東港，約40分鐘",
+    "car": "開車至東港碼頭附近停車場停車，再搭渡輪（島上路小，建議勿帶車）"
+  }
+}
