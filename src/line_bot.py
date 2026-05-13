@@ -2,7 +2,7 @@
 """
 小樂 LINE Bot — 支援文字＋語音輸入，回覆文字＋語音
 環境變數：
-  GOOGLE_AI_API_KEY
+  ANTHROPIC_API_KEY
   LINE_CHANNEL_SECRET
   LINE_CHANNEL_ACCESS_TOKEN
   OPENAI_API_KEY          語音輸出用（選填，未設則只回文字）
@@ -14,9 +14,8 @@ import os
 import tempfile
 from typing import Optional
 
+import anthropic
 from flask import Flask, abort, request, send_from_directory
-from google import genai
-from google.genai import types
 from linebot.v3 import WebhookHandler
 from linebot.v3.exceptions import InvalidSignatureError
 from linebot.v3.messaging import (
@@ -33,7 +32,7 @@ from linebot.v3.webhooks import AudioMessageContent, MessageEvent, TextMessageCo
 # ── 設定 ──────────────────────────────────────────────────
 LINE_CHANNEL_SECRET = os.environ.get("LINE_CHANNEL_SECRET", "")
 LINE_CHANNEL_ACCESS_TOKEN = os.environ.get("LINE_CHANNEL_ACCESS_TOKEN", "")
-GOOGLE_AI_API_KEY = os.environ.get("GOOGLE_AI_API_KEY", "")
+ANTHROPIC_API_KEY = os.environ.get("ANTHROPIC_API_KEY", "")
 OPENAI_API_KEY = os.environ.get("OPENAI_API_KEY", "")
 PUBLIC_BASE_URL = os.environ.get("PUBLIC_BASE_URL", "").rstrip("/")
 
@@ -60,9 +59,9 @@ else:
 app = Flask(__name__)
 handler = WebhookHandler(LINE_CHANNEL_SECRET)
 configuration = Configuration(access_token=LINE_CHANNEL_ACCESS_TOKEN)
-gemini = genai.Client(api_key=GOOGLE_AI_API_KEY)
+claude = anthropic.Anthropic(api_key=ANTHROPIC_API_KEY)
 
-# 每位使用者的對話歷史（user_id → list[Content]）
+# 每位使用者的對話歷史（user_id → list[dict]）
 chat_history: dict[str, list] = {}
 
 
@@ -122,23 +121,21 @@ def text_to_speech(text: str) -> Optional[str]:
         return None
 
 
-# ── 取得 Gemini 回覆 ───────────────────────────────────────
+# ── 取得 Claude 回覆 ───────────────────────────────────────
 def get_reply(user_id: str, text: str) -> str:
     history = chat_history.setdefault(user_id, [])
-    history.append(types.Content(role="user", parts=[types.Part(text=text)]))
+    history.append({"role": "user", "content": text})
     if len(history) > 20:
         history[:] = history[-20:]
 
-    resp = gemini.models.generate_content(
-        model="gemini-2.0-flash",
-        contents=history,
-        config=types.GenerateContentConfig(
-            system_instruction=SYSTEM_PROMPT,
-            max_output_tokens=512,
-        ),
+    resp = claude.messages.create(
+        model="claude-haiku-4-5-20251001",
+        max_tokens=512,
+        system=SYSTEM_PROMPT,
+        messages=history,
     )
-    reply = resp.text
-    history.append(types.Content(role="model", parts=[types.Part(text=reply)]))
+    reply = resp.content[0].text
+    history.append({"role": "assistant", "content": reply})
     return reply
 
 

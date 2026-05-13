@@ -121,12 +121,16 @@ def fetch_order_detail(sess: requests.Session, order_serial: str) -> dict:
 
 
 def parse_guests(order: dict) -> str:
-    guests = order.get("detail", {}).get("guests", {})
-    adults   = guests.get("adu", 0)
-    children = guests.get("chi", 0)
+    guests   = order.get("detail", {}).get("guests", {})
+    adults   = int(guests.get("adult") or guests.get("adu") or 0)
+    children = int(guests.get("children") or guests.get("chi") or 0)
+    infant   = int(guests.get("infant") or guests.get("inf") or 0)
+    parts = [f"成人 {adults} 人"]
     if children:
-        return f"{adults}大{children}小"
-    return f"成人 {adults} 人"
+        parts.append(f"小孩 {children} 人")
+    if infant:
+        parts.append(f"嬰兒 {infant} 人")
+    return "｜".join(parts)
 
 
 def parse_addons(order: dict) -> list:
